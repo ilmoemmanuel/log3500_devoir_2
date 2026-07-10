@@ -1,0 +1,439 @@
+/* ==========================================================================
+   1. VARIABLES ET THÈME GLOBAL
+   ========================================================================== */
+:root {
+    --primary-color: #2563eb;
+    --primary-hover: #1d4ed8;
+    --bg-gradient: linear-gradient(135deg, #e0f2fe 0%, #bae6fd 100%);
+    --card-bg: rgba(255, 255, 255, 0.9);
+    --card-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+    --text-main: #1e293b;
+    --text-muted: #64748b;
+    --error-color: #dc2626;
+    --error-bg: #fef2f2;
+    --error-border: #fca5a5;
+    --border-radius: 16px;
+    --transition-speed: 0.3s;
+}
+
+/* Styles de base pour réinitialisation conforme */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg-gradient);
+    color: var(--text-main);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    line-height: 1.5;
+}
+
+/* ==========================================================================
+   2. STRUCTURE SEMANTIQUE ET EN-TÊTE
+   ========================================================================== */
+header {
+    background-color: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid rgba(226, 232, 240, 0.8);
+    position: sticky;
+    top: 0;
+    z-index: 50;
+}
+
+.header-container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 1rem 1.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.logo-container {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.logo-icon {
+    color: var(--primary-color);
+    flex-shrink: 0;
+}
+
+h1 {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--text-main);
+}
+
+nav ul {
+    display: flex;
+    list-style: none;
+    gap: 1.5rem;
+}
+
+nav a {
+    text-decoration: none;
+    color: var(--text-muted);
+    font-weight: 500;
+    font-size: 0.95rem;
+    transition: color var(--transition-speed);
+}
+
+nav a:hover, nav a.active {
+    color: var(--primary-color);
+}
+
+/* ==========================================================================
+   3. ESPACE DE RENDU PRINCIPAL
+   ========================================================================== */
+main {
+    flex: 1;
+    max-width: 800px;
+    width: 100%;
+    margin: 2rem auto;
+    padding: 0 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    justify-content: center;
+}
+
+/* Section du Formulaire de Recherche */
+.search-section {
+    background: var(--card-bg);
+    padding: 1.5rem;
+    border-radius: var(--border-radius);
+    box-shadow: var(--card-shadow);
+}
+
+.search-form {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    width: 100%;
+}
+
+.input-group {
+    display: flex;
+    width: 100%;
+    gap: 0.75rem;
+}
+
+.search-input {
+    flex: 1;
+    padding: 0.85rem 1.25rem;
+    font-size: 1rem;
+    border: 2px solid #e2e8f0;
+    border-radius: 12px;
+    outline: none;
+    transition: border-color var(--transition-speed), box-shadow var(--transition-speed);
+    width: 100%;
+}
+
+.search-input:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+
+.search-input[aria-invalid="true"] {
+    border-color: var(--error-color);
+    background-color: var(--error-bg);
+}
+
+.btn-submit {
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    padding: 0.85rem 1.5rem;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color var(--transition-speed);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+}
+
+.btn-submit:hover {
+    background-color: var(--primary-hover);
+}
+
+/* Message d'erreur d'accessibilité (a11y) */
+.error-message {
+    display: none;
+    color: var(--error-color);
+    font-size: 0.875rem;
+    font-weight: 500;
+    padding: 0.5rem 0.75rem;
+    border-radius: 8px;
+    background-color: var(--error-bg);
+    border: 1px solid var(--error-border);
+    margin-top: 0.25rem;
+}
+
+/* ==========================================================================
+   4. ZONE DE RENDU DES RESULTATS
+   ========================================================================== */
+.result-section {
+    min-height: 200px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+/* Indicateur de Chargement (Spinner) */
+.loading-container {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    animation: fadeIn 0.3s ease;
+}
+
+.spinner {
+    width: 48px;
+    height: 48px;
+    border: 5px solid rgba(255, 255, 255, 0.5);
+    border-bottom-color: var(--primary-color);
+    border-radius: 50%;
+    animation: rotation 1s linear infinite;
+}
+
+.loading-text {
+    font-weight: 600;
+    color: var(--primary-color);
+    letter-spacing: 0.05em;
+}
+
+/* Carte Station Météo Épurée */
+.weather-card {
+    display: none;
+    background: var(--card-bg);
+    border-radius: 24px;
+    box-shadow: var(--card-shadow);
+    width: 100%;
+    overflow: hidden;
+    animation: slideUp 0.4s ease-out;
+}
+
+.weather-card-header {
+    padding: 2rem 2rem 1rem;
+    text-align: center;
+}
+
+.location-info {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.location-pin {
+    color: var(--primary-color);
+}
+
+.city-name {
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: var(--text-main);
+}
+
+.country-name {
+    font-weight: 500;
+    color: var(--text-muted);
+    font-size: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+/* Contenu Météo Principal */
+.weather-main {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 1.5rem 2rem;
+    gap: 1rem;
+    border-bottom: 1px solid rgba(226, 232, 240, 0.6);
+}
+
+.weather-illustration {
+    width: 120px;
+    height: 120px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.weather-illustration svg {
+    width: 100%;
+    height: 100%;
+}
+
+.temp-display {
+    font-size: 4.5rem;
+    font-weight: 800;
+    line-height: 1;
+    color: var(--text-main);
+    letter-spacing: -0.02em;
+}
+
+.status-badge {
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--text-main);
+    background: rgba(37, 99, 235, 0.08);
+    padding: 0.5rem 1.25rem;
+    border-radius: 50px;
+}
+
+/* Grille des Détails Techniques */
+.weather-details {
+    display: grid;
+    grid-template-columns: 1fr;
+    background: rgba(248, 250, 252, 0.6);
+}
+
+@media(min-width: 480px) {
+    .weather-details {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+.detail-item {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    padding: 1.5rem;
+    border-top: 1px solid rgba(226, 232, 240, 0.6);
+}
+
+@media(min-width: 480px) {
+    .detail-item:first-child {
+        border-right: 1px solid rgba(226, 232, 240, 0.6);
+    }
+}
+
+.detail-icon {
+    color: var(--primary-color);
+    background: white;
+    padding: 0.75rem;
+    border-radius: 12px;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.detail-text {
+    display: flex;
+    flex-direction: column;
+}
+
+.detail-value {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--text-main);
+}
+
+.detail-label {
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+/* Message d'erreur de recherche / réseau */
+.search-error-card {
+    display: none;
+    background: var(--card-bg);
+    border: 2px solid var(--error-border);
+    border-radius: var(--border-radius);
+    padding: 2rem;
+    text-align: center;
+    width: 100%;
+    animation: fadeIn 0.3s ease;
+}
+
+.error-card-title {
+    color: var(--error-color);
+    font-weight: 700;
+    font-size: 1.15rem;
+    margin-bottom: 0.5rem;
+}
+
+.error-card-desc {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+}
+
+/* Message indicatif initial */
+.placeholder-card {
+    background: rgba(255, 255, 255, 0.5);
+    border: 2px dashed rgba(226, 232, 240, 0.8);
+    border-radius: var(--border-radius);
+    padding: 3rem 1.5rem;
+    text-align: center;
+    width: 100%;
+    color: var(--text-muted);
+}
+
+/* ==========================================================================
+   5. PIED DE PAGE
+   ========================================================================== */
+footer {
+    background-color: rgba(15, 23, 42, 0.9);
+    color: #f8fafc;
+    padding: 1.5rem;
+    text-align: center;
+    font-size: 0.875rem;
+    border-top: 1px solid #1e293b;
+}
+
+footer p {
+    max-width: 1100px;
+    margin: 0 auto;
+    color: #94a3b8;
+}
+
+/* ==========================================================================
+   6. ANIMATIONS ET CLASSES DE TRANSITION
+   ========================================================================== */
+@keyframes rotation {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Utilitaires de gestion d'affichage responsive */
+.hidden-svg {
+    display: none;
+}
