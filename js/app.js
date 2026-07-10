@@ -56,7 +56,7 @@ document.addEventListener('DOMContentLoaded', () => {
     };
 
     /**
-     * Intercepte l'événement de saisie pour réinitialiser de façon fluide
+     
      * l'état d'erreur du formulaire d'entrée dès que l'utilisateur corrige sa saisie.
      */
     cityInput.addEventListener('input', () => {
