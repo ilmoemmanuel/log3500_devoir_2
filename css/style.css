@@ -5,7 +5,7 @@
     --primary-color: #2563eb;
     --primary-hover: #2e53b9;
     --bg-gradient: linear-gradient(135deg, #e0f2fe 0%, #bae6fd 100%);
-    --card-bg: rgba(255, 255, 255, 0.9);
+    --card-bg: rgba(240, 231, 231, 0.9);
     --card-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
     --text-main: #1e293b;
     --text-muted: #64748b;
